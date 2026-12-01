@@ -55,3 +55,19 @@ A native admission, tokenizer preview, and short smoke are a bounded diagnostic.
 | `chat_template.jinja` | `480576bd2ef80726a0dba6406d72ca37f4f4f9ca747c7f1c8d159dbdf40f6929` |
 
 No model weights or full datasets were downloaded during this discovery.
+
+### Reproduce the tokenizer diagnostic
+
+This check uses the local Transformers 4.57.6 interpreter and two pinned tokenizer assets. It verifies both SHA-256 fingerprints before rendering or tokenizing. The check requires neither weight shards nor repository Python code.
+
+```powershell
+$sparkRevision = 'dd52a1a7b18996b0cece79bdbd41a4404e12d00f'
+$sparkAssets = 'artifacts/spark-tokenizer'
+New-Item -ItemType Directory -Force -Path $sparkAssets | Out-Null
+foreach ($asset in @('tokenizer.json', 'chat_template.jinja')) {
+    Invoke-WebRequest -UseBasicParsing -Uri "https://huggingface.co/XHToken/Spark-X2.6-4B/resolve/$sparkRevision/$asset" -OutFile (Join-Path $sparkAssets $asset)
+}
+python scripts/check_spark_template.py $sparkAssets
+```
+
+The checked tool transcript produced 105 tokens with thinking disabled and 156 with thinking enabled at either effort. The native assistant mask selected zero tokens in all three settings. This is a tokenizer observation. Inspect labels from the actual trainer independently.

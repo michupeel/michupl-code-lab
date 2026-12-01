@@ -11,3 +11,5 @@
 **Software checks.** The locked Windows Python 3.12.9 environment passed 48 CPU tests with two upstream Typer/Click deprecation warnings. The suite covers dataset preparation, masking, experiment tracking, outcome reporting, host report generation and simulated Studio failures. Hardware checks were read-only GPU telemetry and live Studio discovery.
 
 **Decision.** Keep Spark selected. Validate exact snapshot admission through Studio, inspect actual token labels, and use the RTX 3090 alone when the prerequisites are satisfied. Record the backend error if admission fails. [Training protocol](docs/TRAINING_PROTOCOL.md)
+
+**Reproduction.** The native template check is now reproducible with two pinned tokenizer assets. The tool diagnostic selected 0/105 or 0/156 tokens depending on thinking mode. An end-to-end CPU check created and reloaded a planned EXP-001 manifest bound to the first Git commit. GitHub Actions completed the initial CPU checks. [Tokenizer check](docs/TECHNICAL_DISCOVERY.md#reproduce-the-tokenizer-diagnostic) · [Initial CI](https://github.com/michupeel/michupl-code-lab/actions/runs/46741992738)
