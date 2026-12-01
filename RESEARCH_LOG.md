@@ -17,3 +17,5 @@
 ## Phase 002 — Spark training compatibility
 
 The stock Spark template emitted no assistant generation spans. Two local Jinja annotations preserved rendered bytes and input IDs across the tested cases while supervising assistant content, calls and EOS. Reasoning is context. The installed Studio pre-tokenized loader and TRL collator preserved 296 target labels in the short fixture and three in the exact 8,192-token fixture. Downloaded and verified the approved original BF16 snapshot. The actual GPU trainer batch and optimizer steps remain pending. The bounded SI2CA pilot admitted zero records. EvalPlus benchmark data and run settings are pinned. [Compatibility report](reports/spark-training-compatibility.md)
+
+Phase 002 was merged in [PR #1](https://github.com/michupeel/michupl-code-lab/pull/1) at `5b5050672dbb0d27a7c8de8aed4eeb402df4a7fd`. Version 0.1.1 closes the CPU compatibility phase. EXP-001 remains `PLANNED`. Phase 003 starts with model admission, exact first-batch inspection and separately authorized GPU execution. [Training protocol](docs/TRAINING_PROTOCOL.md)

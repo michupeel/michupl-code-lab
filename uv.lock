@@ -61,7 +61,7 @@ wheels = [
 
 [[package]]
 name = "michupl-code-lab"
-version = "0.1.0.dev0"
+version = "0.1.1"
 source = { editable = "." }
 dependencies = [
     { name = "typer" },

@@ -15,17 +15,17 @@ uv run --locked mcl experiment list
 
 Run these commands from the project root after committing the code. The first two commands check the local plan and an offline label fixture. Experiment creation writes a planned manifest. Training remains gated on a pinned dataset manifest and a verified backend path.
 
-## Next technical experiment
+## Phase 003 technical experiment
 
 1. Review the pinned Spark source and map the backend and supported module types. Record the precise versions, provenance checksums and device assignment. Use the native Desktop training path once verified for this architecture.
-2. Prepare 16 original or license-cleared examples with 8 to 16 thousand total rendered tokens as a planning budget. Include plain implementations, at least one correction after a failed test, and benign tool-call sequences with tool responses. Run approved execution checks in isolation and record a pinned manifest. Use 1024 as the initial per-example token cap and count rendered and supervised tokens with the pinned Spark tokenizer.
+2. Use the Phase 002 synthetic smoke fixture. It contains 16 examples, 746 input tokens, 296 supervised tokens and a tool recovery trajectory. Keep the 1,024-token per-example cap. The separate long fixture contains exactly 8,192 input tokens with three supervised tokens. Record both prepared dataset fingerprints. [Verified fixtures and reproduction](../reports/spark-training-compatibility.md#reproduction-and-next-run)
 3. Inspect the actual tool serialization and labels from a prepared batch. Capture the full token IDs and labels alongside independently reviewed spans and validate the capture. Verify a multi-turn trajectory, reasoning mode, EOS handling, padding and truncation.
-4. With sufficient free VRAM and exclusive training access to the RTX 3090, take two optimizer steps at the short context. Probe 8192 with one separate controlled step only after the short-context run is stable. The combined cap is 10 optimizer steps. Monitor peak device allocation and reserved memory, host RAM, temperature and power.
+4. After approval and batch verification, use the RTX 3090 exclusively. Plan two short optimizer updates with batch one and accumulation eight. After the short run is stable, probe 8,192 tokens with one separate update and accumulation one. The combined cap is 10 optimizer steps. Monitor peak device allocation and reserved memory, host RAM, temperature and power.
 5. Save the adapter, hash its files, reload it on a clean base instance at the same pinned revision, and run a plain generation check and a harmless tool-call check. Capture trainable parameter count and per-step loss and gradient norm. Accept the technical experiment only if labels match, training and gradients remain finite, saved artifacts are readable and reload preserves native generation formatting. Report the 8192 probe separately if it is blocked.
 
 Full precision raw weights for a nominal four billion parameters at two bytes each account for about 7.45 GiB. A theoretical four-bit lower bound is about 1.86 GiB before higher-precision tensors, quantization state, adapters, temporary buffers and activations. These bounds describe weight storage alone. Peak VRAM at 1024 and 8192 remains unmeasured. Record CUDA peak reserved and device peak usage at each context. Estimate full-run wall time by dividing processed input tokens by sustained post-warmup throughput from the verified run, then add measured setup, checkpoint and evaluation durations. Estimate energy from sampled power integrated over elapsed time. Report device-only energy separately from a wall-meter measurement.
 
-There is no verified Spark launch command in this milestone. The discovery report tracks native support and the conditions needed to record an exact launch.
+The installed Studio data components preserved the explicit labels in CPU checks. The launch procedure depends on authenticated model admission and a guarded first-batch inspection before GPU training. [Studio integration](UNSLOTH_SPARK_TRAINING.md)
 
 ## Label capture format
 

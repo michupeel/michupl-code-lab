@@ -11,6 +11,12 @@ uv run --locked ruff format --check .
 
 When the default uv cache is read-only, set `UV_CACHE_DIR` to a writable directory such as `.uv-cache`. The CPU environment contains only project and developer dependencies. Run the reporter using the interpreter whose package metadata you want to inspect. An auth probe is optional and reports status only.
 
+The full CPU suite includes the pinned Spark tokenizer checks. Stage `tokenizer.json`, `tokenizer_config.json` and `chat_template.jinja` under `artifacts/spark-tokenizer` using the revision in the [compatibility report](../reports/spark-training-compatibility.md). The tests verify their hashes. Run the same suite as CI with:
+
+```sh
+uv run --locked --with transformers==5.5.4 --with jinja2==3.1.6 pytest -m "not gpu and not hardware"
+```
+
 ```sh
 uv run --locked mcl doctor --output reports/local
 uv run --locked mcl hardware inspect
