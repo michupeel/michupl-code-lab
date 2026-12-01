@@ -11,6 +11,17 @@ jobs:
         with:
           version: "0.13.5"
       - run: uv sync --locked
-      - run: uv run --locked pytest -m 'not gpu and not hardware'
+      - name: Stage pinned Spark tokenizer assets
+        run: |
+          revision=dd52a1a7b18996b0cece79bdbd41a4404e12d00f
+          mkdir -p artifacts/spark-tokenizer
+          for asset in tokenizer.json tokenizer_config.json chat_template.jinja; do
+            curl --fail --silent --show-error --location --retry 2 --max-time 60 \
+              "https://huggingface.co/XHToken/Spark-X2.6-4B/resolve/$revision/$asset" \
+              --output "artifacts/spark-tokenizer/$asset"
+          done
+      - run: uv run --locked --with transformers==5.5.4 --with jinja2==3.1.6 pytest -m 'not gpu and not hardware'
+        env:
+          HF_HUB_OFFLINE: "1"
       - run: uv run --locked ruff check .
       - run: uv run --locked ruff format --check .

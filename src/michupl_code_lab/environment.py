@@ -173,7 +173,9 @@ def collect(check_hf_auth: bool = False) -> dict:
 
 def write_text(path: Path, content: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    with NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as file:
+    with NamedTemporaryFile(
+        mode="w", encoding="utf-8", newline="\n", dir=path.parent, delete=False
+    ) as file:
         temporary = Path(file.name)
         try:
             file.write(content)
