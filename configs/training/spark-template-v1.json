@@ -1,0 +1,18 @@
+{
+  "model": "XHToken/Spark-X2.6-4B",
+  "revision": "dd52a1a7b18996b0cece79bdbd41a4404e12d00f",
+  "upstream_license": "Apache-2.0",
+  "upstream_sha256": "480576bd2ef80726a0dba6406d72ca37f4f4f9ca747c7f1c8d159dbdf40f6929",
+  "patched_sha256": "7660a046b4a06d507d01abec54d0e14d9f5a91ce567b19d117aa9a0d5f233289",
+  "supervision": "Assistant content, function calls and end-of-turn; reasoning and its markers are conditioning context.",
+  "insertions": [
+    {
+      "before": "        {%- if assistant_content %}\n",
+      "insert": "        {%- generation %}\n"
+    },
+    {
+      "before": "    {%- elif message.role == \"tool\" %}\n",
+      "insert": "        {%- endgeneration %}\n"
+    }
+  ]
+}

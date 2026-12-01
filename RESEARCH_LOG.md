@@ -13,3 +13,7 @@
 **Decision.** Keep Spark selected. Validate exact snapshot admission through Studio, inspect actual token labels, and use the RTX 3090 alone when the prerequisites are satisfied. Record the backend error if admission fails. [Training protocol](docs/TRAINING_PROTOCOL.md)
 
 **Reproduction.** The native template check is now reproducible with two pinned tokenizer assets. The tool diagnostic selected 0/105 or 0/156 tokens depending on thinking mode. An end-to-end CPU check created and reloaded a planned EXP-001 manifest bound to the first Git commit. GitHub Actions completed the initial CPU checks. [Tokenizer check](docs/TECHNICAL_DISCOVERY.md#reproduce-the-tokenizer-diagnostic) · [Initial CI](https://github.com/michupeel/michupl-code-lab/actions/runs/46741992738)
+
+## Phase 002 — Spark training compatibility
+
+The stock Spark template emitted no assistant generation spans. Two local Jinja annotations preserved rendered bytes and input IDs across the tested cases while supervising assistant content, calls and EOS. Reasoning is context. The installed Studio pre-tokenized loader and TRL collator preserved 296 target labels in the short fixture and three in the exact 8,192-token fixture. Downloaded and verified the approved original BF16 snapshot. The actual GPU trainer batch and optimizer steps remain pending. The bounded SI2CA pilot admitted zero records. EvalPlus benchmark data and run settings are pinned. [Compatibility report](reports/spark-training-compatibility.md)

@@ -1,0 +1,85 @@
+{
+  "track": "deployment-first",
+  "harness": {
+    "repo": "https://github.com/evalplus/evalplus",
+    "version": "v0.3.1",
+    "revision": "e5d0ed0bab96280b60b637ec7f15b5e4841b0cb2",
+    "source_tarball_sha256": "9586c229e27fded15a67eb9c306a4b7b26aec920d16abadd9e6f4bb34ea83551"
+  },
+  "datasets": {
+    "humaneval": {
+      "version": "v0.1.10",
+      "revision": "68cd26d53a0dec69f85eafe1f82a2a74155a2bd6",
+      "url": "https://github.com/evalplus/humanevalplus_release/releases/download/v0.1.10/HumanEvalPlus.jsonl.gz",
+      "gzip_sha256": "272720b90ac375502c8ed23cd791c2a93dfb22a911641a494da74a426c09f101",
+      "jsonl_sha256": "42526ec0e7d5f3ee0b06d6ced98f8c8bae3d76519151bfb3d36f79010645bd7f",
+      "tasks": 164
+    },
+    "mbpp": {
+      "version": "v0.2.0",
+      "revision": "64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "gzip_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "jsonl_sha256": "b54e762755248ca411b523c917fa9f93c07b5ff2966bf60b3917b853926a3dad",
+      "tasks": 378
+    }
+  },
+  "inference_engine": {
+    "name": "llama.cpp",
+    "release": "b12777",
+    "revision": "caea914e9d05153aa32b96a846dca543e7cb16be",
+    "windows_cuda_zip_sha256": "3e9aebeebcb68913d277f1b6d0b1ae63c47125a9da803663fd9919e27c90a381",
+    "windows_cuda_runtime_zip_sha256": "c2bf4cc202bfbaaa7a0b75f5082457c3811326947bb216059b72839d844e9cba"
+  },
+  "models": {
+    "spark": {
+      "base_model": "XHToken/Spark-X2.6-4B",
+      "base_revision": "dd52a1a7b18996b0cece79bdbd41a4404e12d00f",
+      "chat_template_sha256": "480576bd2ef80726a0dba6406d72ca37f4f4f9ca747c7f1c8d159dbdf40f6929",
+      "gguf_repo": "XHToken/Spark-X2.6-4B-GGUF",
+      "gguf_revision": "9d716770ac7477776de5f891f70cdf98b003a5cd",
+      "file": "Spark-X2.6-4B-Q4_K_M.gguf",
+      "sha256": "91cb2811aebb47ac916aa619d27d4cdd7f4143106b7917accb8ead4cd7f5cbd9",
+      "bytes": 3543441312,
+      "quantization": "Q4_K_M"
+    },
+    "qwen": {
+      "base_model": "Qwen/Qwen3.8-27B",
+      "base_revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+      "chat_template_sha256": "af16f654968d47d09a6c604e00370b12dbc21f76456f59c9e98b82e84d9f6375",
+      "gguf_repo": "unsloth/Qwen3.8-27B-GGUF",
+      "gguf_revision": "4ca720788d1e01f1bff70c033e0d0028fd02e502",
+      "file": "Qwen3.8-27B-UD-Q4_K_XL.gguf",
+      "sha256": "3f227079003add2511437e5b1e94812e363385225bf6a9b47b0054a72bc8b01e",
+      "bytes": 17559178144,
+      "quantization": "UD-Q4_K_XL"
+    }
+  },
+  "inference": {
+    "device": "NVIDIA GeForce RTX 3090",
+    "context_tokens": 4096,
+    "parallel": 1,
+    "timeout_seconds": 120,
+    "request": {
+      "temperature": 0,
+      "top_p": 0.95,
+      "seed": 42,
+      "n": 1,
+      "stream": false,
+      "max_tokens": 1024,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "cache_prompt": false
+    }
+  },
+  "grader": {
+    "python_image": "python:3.11.14-slim-bookworm@sha256:65a93d69fa75478d554f4ad27c85c1e69fa184956261b4301ebaf6dbb0a3543d",
+    "workers": 2,
+    "cpu": 2,
+    "memory": "4g",
+    "pids_limit": 64,
+    "min_time_limit_seconds": 1,
+    "ground_truth_time_limit_factor": 4
+  }
+}
