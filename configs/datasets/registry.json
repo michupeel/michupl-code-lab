@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "allowed_code_licenses": [
+    "Apache-2.0",
+    "MIT",
+    "BSD-2-Clause",
+    "BSD-3-Clause"
+  ],
+  "sources": {
+    "local-fixtures-v1": {
+      "url": "https://github.com/michupeel/michupl-code-lab",
+      "revision": "f8e1c6c6a7b8d987c989c1665d3a57677d9e17aa",
+      "license": "Apache-2.0",
+      "attribution": "michupl",
+      "purpose": "fixture"
+    }
+  }
+}

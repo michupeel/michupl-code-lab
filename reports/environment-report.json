@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "observed_at_utc": "2026-12-01T20:43:58+00:00",
+  "os": "Windows",
+  "versions": {
+    "python": "3.14.3",
+    "uv": "0.13.5",
+    "git": "2.53.0",
+    "gh": "2.96.0",
+    "nvcc_toolkit": "13.0",
+    "cuda_driver_api": "13.5",
+    "docker_client": "29.6.1",
+    "docker_server": null,
+    "wsl": "2.7.10.0",
+    "unsloth_desktop_running": "0.1.926-beta",
+    "unsloth_cli": "2026.11.13"
+  },
+  "gpus": [
+    {
+      "index": 0,
+      "name": "NVIDIA GeForce RTX 3090",
+      "driver_version": "621.24",
+      "compute_capability": "8.6",
+      "memory_total_mib": 24576,
+      "memory_used_mib": 21525,
+      "temperature_c": 46.09,
+      "power_w": 39.24
+    },
+    {
+      "index": 1,
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "driver_version": "621.24",
+      "compute_capability": "12.0",
+      "memory_total_mib": 16311,
+      "memory_used_mib": 12520,
+      "temperature_c": 30.04,
+      "power_w": 10.93
+    }
+  ],
+  "project_drive_free_gib": 56.2,
+  "python_distributions": {
+    "torch": "2.11.0+cpu",
+    "transformers": "4.57.6",
+    "trl": "0.24.0",
+    "peft": "0.19.0",
+    "bitsandbytes": "0.49.2",
+    "unsloth": null,
+    "flash-attn": null
+  },
+  "torch_runtime": {
+    "cuda_build": null,
+    "sdpa_symbol": true,
+    "checkpoint_symbol": true
+  },
+  "hf_cache": {
+    "hub_exists": true,
+    "models": {
+      "XHToken/Spark-X2.6-4B": {
+        "snapshots": 0,
+        "safetensors_files": 0
+      },
+      "XHToken/Spark-X2.6-4B-GGUF": {
+        "snapshots": 0,
+        "safetensors_files": 0
+      },
+      "Qwen/Qwen3.8-27B": {
+        "snapshots": 0,
+        "safetensors_files": 0
+      },
+      "unsloth/Qwen3.8-27B-GGUF": {
+        "snapshots": 1,
+        "safetensors_files": 0
+      }
+    }
+  },
+  "hf_authentication": "verified"
+}

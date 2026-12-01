@@ -1,0 +1,13 @@
+# Research log
+
+## 2026-12-01 — Host discovery and CPU foundation
+
+**Baseline.** Empty project workspace. The primary candidate and reference are pinned in [technical discovery](docs/TECHNICAL_DISCOVERY.md). No training, model-quality inference or official benchmark run took place.
+
+**Verification.** Real hardware telemetry and the managed Studio health and OpenAPI worked. The default Hugging Face cache had no original Spark weights. The pinned Spark template rendered tool exchanges in a CPU tokenizer check. Its stock assistant mask selected zero tokens in the checked conversation. The offline label validator caught synthetic user and tool target leakage.
+
+**Controlled diagnostic.** Dataset preparation took five synthetic rows, rejected one failed execution record and one overlapping reference record, and returned two training rows and one development row. The fixture evaluator compared three paired synthetic task outcomes, including a timeout on each side. It retained all attempts in timing totals of 17 and 14 seconds.
+
+**Software checks.** The locked Windows Python 3.12.9 environment passed 48 CPU tests with two upstream Typer/Click deprecation warnings. The suite covers dataset preparation, masking, experiment tracking, outcome reporting, host report generation and simulated Studio failures. Hardware checks were read-only GPU telemetry and live Studio discovery.
+
+**Decision.** Keep Spark selected. Validate exact snapshot admission through Studio, inspect actual token labels, and use the RTX 3090 alone when the prerequisites are satisfied. Record the backend error if admission fails. [Training protocol](docs/TRAINING_PROTOCOL.md)

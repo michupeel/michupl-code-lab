@@ -1,0 +1,64 @@
+{
+  "input_ids": [
+    1,
+    10,
+    20,
+    30,
+    40,
+    21,
+    0
+  ],
+  "labels": [
+    -100,
+    -100,
+    20,
+    -100,
+    -100,
+    21,
+    -100
+  ],
+  "spans": [
+    {
+      "start": 0,
+      "stop": 1,
+      "role": "template",
+      "supervise": false
+    },
+    {
+      "start": 1,
+      "stop": 2,
+      "role": "user",
+      "supervise": false
+    },
+    {
+      "start": 2,
+      "stop": 3,
+      "role": "assistant",
+      "supervise": true
+    },
+    {
+      "start": 3,
+      "stop": 4,
+      "role": "tool",
+      "supervise": false
+    },
+    {
+      "start": 4,
+      "stop": 5,
+      "role": "assistant",
+      "supervise": false
+    },
+    {
+      "start": 5,
+      "stop": 6,
+      "role": "assistant",
+      "supervise": true
+    },
+    {
+      "start": 6,
+      "stop": 7,
+      "role": "padding",
+      "supervise": false
+    }
+  ]
+}

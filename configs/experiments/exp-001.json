@@ -1,0 +1,9 @@
+{
+  "training_config": "../training/exp-001.json",
+  "dataset": null,
+  "hardware": {
+    "training_gpu": "RTX 3090",
+    "configured_vram_mib": 24576
+  },
+  "software_versions": {}
+}

@@ -1,0 +1,122 @@
+[
+  {
+    "id": "humaneval-plus",
+    "name": "HumanEval+",
+    "source": "https://github.com/evalplus/evalplus/tree/v0.3.1",
+    "harness_revision": "e5d0ed0bab96280b60b637ec7f15b5e4841b0cb2",
+    "release": "EvalPlus v0.3.1",
+    "phase": "initial",
+    "status": "UPSTREAM_LOCATED",
+    "verified_on": "2026-12-01"
+  },
+  {
+    "id": "mbpp-plus",
+    "name": "MBPP+",
+    "source": "https://github.com/evalplus/evalplus/tree/v0.3.1",
+    "harness_revision": "e5d0ed0bab96280b60b637ec7f15b5e4841b0cb2",
+    "release": "EvalPlus v0.3.1",
+    "phase": "initial",
+    "status": "UPSTREAM_LOCATED",
+    "verified_on": "2026-12-01"
+  },
+  {
+    "id": "livecodebench",
+    "name": "LiveCodeBench",
+    "source": "https://github.com/LiveCodeBench/LiveCodeBench",
+    "harness_revision": "28fef95ea8c9f7a547c8329f2cd3d32b92c1fa24",
+    "release": "release_v6",
+    "phase": "later",
+    "status": "UPSTREAM_LOCATED",
+    "verified_on": "2026-12-01"
+  },
+  {
+    "id": "swe-bench-verified",
+    "name": "SWE-bench Verified",
+    "source": "https://github.com/swe-bench/SWE-bench",
+    "harness_revision": "02e7a74ffd0b707aab73d203fe87bdc7c76afc8e",
+    "release": "princeton-nlp/SWE-bench_Verified",
+    "phase": "later",
+    "status": "UPSTREAM_LOCATED",
+    "verified_on": "2026-12-01"
+  },
+  {
+    "id": "swe-bench-pro",
+    "name": "SWE-bench Pro",
+    "source": "https://github.com/scaleapi/SWE-bench_Pro-os/releases/tag/v2.0.0",
+    "harness_revision": "66f92766bba642462d4bbe5479e83f91f9211862",
+    "release": "v2.0.0; full public V2 protocol",
+    "phase": "later",
+    "status": "UPSTREAM_LOCATED",
+    "verified_on": "2026-12-01"
+  },
+  {
+    "id": "swe-rebench",
+    "name": "SWE-rebench",
+    "source": "https://github.com/SWE-rebench/SWE-bench-fork",
+    "harness_revision": "e4907b7a90eafaa1f0a6428fd04fe31cdd8b4284",
+    "release": "freeze a dated evaluation slice before running",
+    "phase": "later",
+    "status": "UPSTREAM_LOCATED",
+    "verified_on": "2026-12-01"
+  },
+  {
+    "id": "terminal-bench-2",
+    "name": "Terminal-Bench 2",
+    "source": "https://hub.harborframework.com/orgs/terminal-bench/datasets/terminal-bench-2",
+    "harness_revision": "96c86af3bc6d7e92f21fc771d21273be4714c8e9",
+    "release": "2.0; observed Harbor v0.27.0 pin",
+    "phase": "later",
+    "status": "UPSTREAM_LOCATED",
+    "verified_on": "2026-12-01"
+  },
+  {
+    "id": "aider-polyglot",
+    "name": "Aider Polyglot",
+    "source": "https://aider.chat/docs/leaderboards/",
+    "harness_revision": "5dc9490bb35f9729ef2c95d00a19ccd30c26339c",
+    "release": "Polyglot, freeze exercism exercises and benchmark image",
+    "phase": "later",
+    "status": "UPSTREAM_LOCATED",
+    "verified_on": "2026-12-01"
+  },
+  {
+    "id": "bfcl",
+    "name": "Berkeley Function Calling Leaderboard",
+    "source": "https://gorilla.cs.berkeley.edu/leaderboard.html",
+    "harness_revision": "6ea57973c7a6097fd7c5915698c54c17c5b1b6c8",
+    "release": "V4; report subcategories",
+    "phase": "later",
+    "status": "UPSTREAM_LOCATED",
+    "verified_on": "2026-12-01"
+  },
+  {
+    "id": "repository-diagnostic",
+    "name": "Project repository diagnostic",
+    "source": null,
+    "harness_revision": null,
+    "release": "task selection pending",
+    "phase": "initial",
+    "status": "PLANNED",
+    "verified_on": "2026-12-01"
+  },
+  {
+    "id": "tool-call-diagnostic",
+    "name": "Project tool-calling diagnostic",
+    "source": null,
+    "harness_revision": null,
+    "release": "task selection pending",
+    "phase": "initial",
+    "status": "PLANNED",
+    "verified_on": "2026-12-01"
+  },
+  {
+    "id": "michupl-repository",
+    "name": "michupl repository benchmark",
+    "source": null,
+    "harness_revision": null,
+    "release": "independent holdout pending",
+    "phase": "later",
+    "status": "PLANNED",
+    "verified_on": "2026-12-01"
+  }
+]

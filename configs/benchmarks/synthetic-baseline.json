@@ -1,0 +1,44 @@
+{
+  "metadata": {
+    "benchmark": "synthetic",
+    "scope": "diagnostic",
+    "track": "deployment-first",
+    "harness_revision": "fixture-v1",
+    "dataset_revision": "fixture-v1",
+    "environment": "cpu-fixture",
+    "tools": "none",
+    "file_access": "none",
+    "token_budget": 128,
+    "timeout_seconds": 10,
+    "attempts": 1,
+    "sampling": {
+      "temperature": 0,
+      "seed": 42
+    },
+    "model": {
+      "id": "synthetic/base",
+      "revision": "fixture-v1",
+      "engine": "fixture",
+      "quantization": "none",
+      "reasoning_mode": "none",
+      "chat_template_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  },
+  "tasks": [
+    {
+      "task_id": "t1",
+      "outcome": "passed",
+      "seconds": 2
+    },
+    {
+      "task_id": "t2",
+      "outcome": "failed",
+      "seconds": 5
+    },
+    {
+      "task_id": "t3",
+      "outcome": "timeout",
+      "seconds": 10
+    }
+  ]
+}

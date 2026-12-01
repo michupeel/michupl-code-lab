@@ -1,0 +1,15 @@
+/.venv/
+/.uv-cache/
+/.pytest_cache/
+/.ruff_cache/
+__pycache__/
+*.py[cod]
+/dist/
+/.env
+/.env.*
+!/.env.example
+/runs/
+/artifacts/
+/datasets/raw/
+/datasets/processed/
+/reports/local/

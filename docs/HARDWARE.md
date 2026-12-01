@@ -1,0 +1,7 @@
+# BESTIA 3.0
+
+The Windows 11 host reported an AMD Ryzen 7 7700, 8 cores and 16 logical processors, and approximately 63 GiB of OS-visible RAM, with about 33 GiB available during discovery. GPU indices are observations from the running driver. Confirm the index and model immediately before each run. See the [hardware snapshot](../reports/hardware-report.md).
+
+Use the RTX 3090 (24 GiB, compute capability 8.6) for initial training. The RTX 5060 Ti (about 16 GiB, capability 12.0) is reserved for later inference, data generation and evaluation. Each device has its own memory budget. Keep sustained jobs sequential given the host's history of instability under simultaneous load. Track peak VRAM, RAM, temperature and power separately. Review available VRAM with existing jobs settled before the smoke test.
+
+The installed NVIDIA driver was 621.24, with CUDA UMD 13.5 and nvcc toolkit 13.0. These are distinct from a PyTorch CUDA build and supported compiled targets. Docker Desktop 4.81.0.232925 was installed and its Linux daemon was unreachable. WSL 2.7.10.0 listed stopped WSL2 distributions for Ubuntu 24.04 and Docker Desktop. Windows Python 3.14.3 had CPU-only PyTorch 2.11.0, exposed SDPA and checkpointing interfaces, and lacked a FlashAttention distribution. The managed Studio stack is tracked separately in [Unsloth discovery](UNSLOTH_DESKTOP.md). BF16, NF4 and kernel dispatch remain untested on both GPUs.

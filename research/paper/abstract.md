@@ -1,0 +1,3 @@
+# Small Models, Real Code: Consumer-Hardware Training for Efficient Agentic Software Engineering
+
+We propose to test whether an approximately 4B language model can become a competitive coding agent through execution-verified supervised fine-tuning and adaptive data selection on consumer GPUs. We compare an untrained baseline with uniform, statically balanced and failure-conditioned sampling using fixed training and evaluation budgets. Independent public benchmarks and a repository-level holdout measure correctness, tool use, end-to-end latency, and memory. We will publish a reproducible experimental protocol, positive and negative findings, and artifacts whose licenses permit redistribution.

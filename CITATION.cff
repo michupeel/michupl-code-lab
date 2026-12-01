@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Please cite this software and identify the exact revision used."
+title: michupl-code-lab
+type: software
+authors:
+  - name: michupl
+repository-code: https://github.com/michupeel/michupl-code-lab
+license: Apache-2.0
