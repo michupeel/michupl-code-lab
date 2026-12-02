@@ -1,5 +1,11 @@
 # Spark training in Unsloth Studio
 
+## Phase 003 update — 2026-12-02
+
+The first real Spark QLoRA optimizer updates completed on RTX 3090 through an isolated runner using the Studio-installed Torch/CUDA, PEFT and bitsandbytes, with Transformers 4.57.1 isolated from the managed Transformers 5.5.4. The default native Studio backend path was not used: the authorized token file was absent (`/api/train/status` returned 401), and the public Trainer API did not expose the required pre-forward label capture. The runner verified each actual `transformers.Trainer` batch before forwarding. It required a local model-code overlay to cast activations to the PEFT-wrapped NF4 layer's compute dtype. See the [Phase 003 report](../reports/phase-003-spark-gpu-training.md) for exact metrics and limitations.
+
+The normal Unsloth API/tokenizer findings below remain valid for Studio integration. They do not describe the isolated runner's training as an Unsloth-accelerated job.
+
 ## Observed compatibility
 
 Desktop `0.1.926-beta` exposes Studio backend `2026.11.13`. The installed training environment contains Transformers `5.5.4`, TRL `0.23.1`, Unsloth and Unsloth Zoo `2026.11.13`, and Torch `2.10.0+cu130`. The tokenizer-only component loaded the pinned Spark assets with `trust_remote_code=False`. With the publisher's template it reported the missing Jinja generation block and selected zero of 73 tokens on a synthetic dialogue. This reproduces the zero mask on Studio's Transformers version. [Studio release](https://github.com/unslothai/unsloth/releases/tag/v0.1.926-beta) · [Transformers 5.5.4 tokenizer](https://github.com/huggingface/transformers/blob/v5.5.4/src/transformers/tokenization_utils_base.py) · [TRL 0.23.1 trainer](https://github.com/huggingface/trl/blob/v0.23.1/trl/trainer/sft_trainer.py)

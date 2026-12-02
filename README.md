@@ -4,7 +4,7 @@ Can a roughly 4B model improve on selected software-engineering benchmarks again
 
 The primary candidate is [XHToken/Spark-X2.6-4B](https://huggingface.co/XHToken/Spark-X2.6-4B). The reference is [Qwen/Qwen3.8-27B](https://huggingface.co/Qwen/Qwen3.8-27B). See the [research protocol](docs/RESEARCH_PROTOCOL.md) for controls and success criteria and the [research log](RESEARCH_LOG.md) for observed results.
 
-Version 0.1.1 records CPU verification of Spark's assistant-only labels with Transformers and the installed Studio data components. Phase 003 starts with inspection of the actual trainer batch before the first GPU optimizer step. See the [Spark compatibility report](reports/spark-training-compatibility.md) and the [training protocol](docs/TRAINING_PROTOCOL.md).
+The Phase 003 technical smoke completed on a single RTX 3090: four QLoRA optimizer steps over synthetic examples, including two exact 8,192-token sequences, with a saved and reloaded adapter. It confirms the local training path; it does not establish a model-quality gain or benchmark result. The current release candidate and measured limitations are in the [Phase 003 report](reports/phase-003-spark-gpu-training.md). Full SFT and benchmark scoring remain ahead.
 
 ## Quick start
 
