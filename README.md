@@ -4,7 +4,7 @@ Can a roughly 4B model improve on selected software-engineering benchmarks again
 
 The primary candidate is [XHToken/Spark-X2.6-4B](https://huggingface.co/XHToken/Spark-X2.6-4B). The reference is [Qwen/Qwen3.8-27B](https://huggingface.co/Qwen/Qwen3.8-27B). See the [research protocol](docs/RESEARCH_PROTOCOL.md) for controls and success criteria and the [research log](RESEARCH_LOG.md) for observed results.
 
-The Phase 003 technical smoke completed on a single RTX 3090: four QLoRA optimizer steps over synthetic examples, including two exact 8,192-token sequences, with a saved and reloaded adapter. It confirms the local training path; it does not establish a model-quality gain or benchmark result. The current release candidate and measured limitations are in the [Phase 003 report](reports/phase-003-spark-gpu-training.md). Full SFT and benchmark scoring remain ahead.
+The v0.2.0 technical smoke completed on a single RTX 3090 using an isolated runner with Unsloth Desktop Torch/CUDA, PEFT and bitsandbytes components. It was not native Studio training. In Phase 004, the deployment-first Spark baseline scored 117/164 HumanEval+ and 243/378 MBPP+ (Q4_K_M); Qwen3.8-27B Q4 scored 147/164 and 291/378. Spark generated 2.49x faster across these suites, but scored 12.69–18.29 percentage points lower. These full benchmark runs establish a baseline, not a training gain. See the [baseline report](reports/phase-004-baseline-evaluation.md), [dataset discovery and private pilot report](reports/phase-004-dataset-discovery.md), and [memory profile](reports/phase-004-memory-profile.md). No SFT was run in Phase 004.
 
 ## Quick start
 

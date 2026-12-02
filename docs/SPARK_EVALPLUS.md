@@ -83,7 +83,7 @@ docker run --rm --platform linux/amd64 --network none --read-only \
   --mount "type=bind,source=$run_dir/samples.jsonl,target=/input/samples.jsonl,readonly" \
   "$(cat grader-image-id)" /bin/sh -eu -c '
     cd /tmp
-    ulimit -f 32768
+    ulimit -f 8388608
     gzip -dc /input/human.gz > HumanEvalPlus.jsonl
     gzip -dc /input/mbpp.gz > MbppPlus.jsonl
     export HUMANEVAL_OVERRIDE_PATH=/tmp/HumanEvalPlus.jsonl
@@ -96,4 +96,6 @@ docker run --rm --platform linux/amd64 --network none --read-only \
   ' sh "$dataset" > "$run_dir/graded.json"
 ```
 
-The Linux engine was unavailable in phase 002. Confirm the isolated verifier and a harmless fixture before granting a full run. Record the exact image ID, engine version, GGUF and template digests and hardware placement. Compare official pass@1 for paired full task sets and join generation outcomes by task ID to report all-task latency, errors, timeouts, token counts and runtime VRAM. Archive raw results and their digests locally. Phase 002 produced zero model completions and zero official scores. [Pinned grader](https://github.com/evalplus/evalplus/blob/e5d0ed0bab96280b60b637ec7f15b5e4841b0cb2/evalplus/evaluate.py)
+## Phase 004 results
+
+Full paired results are complete for 164 HumanEval+ v0.1.10 and 378 MBPP+ v0.2.0 tasks per model. Spark Q4_K_M scored 117/164 and 243/378 Plus passes; Qwen UD-Q4_K_XL scored 147/164 and 291/378. Request generation time totals were 1,149.18s and 2,864.88s, respectively. All generations completed without timeout or error. Both graders used the existing pinned image digest `sha256:26b118098bef281fe8dfe999bf05f1d5b45374b4e6c00161ec0f30592aef4740`, offline, non-root and resource-limited. Detailed results, status pairs, templates, quantization and limits are documented in the [Phase 004 baseline report](../reports/phase-004-baseline-evaluation.md). Raw generations and grader outputs remain local and ignored. [Pinned grader](https://github.com/evalplus/evalplus/blob/e5d0ed0bab96280b60b637ec7f15b5e4841b0cb2/evalplus/evaluate.py)
