@@ -32,7 +32,7 @@ With download approval, fetched 18 allowlisted files into a project-local ignore
 
 At the end of preflight, RTX 3090 (GPU 0) had 21,452 MiB free at 44.78 °C. RTX 5060 Ti (GPU 1) had 15,914 MiB free at 30.28 °C. The host had 34.7 GiB available RAM and the project drive had 48.2 GiB free after download. WDDM reported desktop and application processes, with per-process memory unavailable through NVIDIA's query. Docker Linux engine was unreachable.
 
-**Actual trainer outcome.** Zero GPU optimizer steps. First trainer batch, loss, gradients, adapter changes, adapter round trip, VRAM peak and throughput remain unmeasured. EXP-001 remains planned.
+**Phase 002 state.** The GPU trainer batch and optimizer steps were still unmeasured when this report was first written. Phase 003 resolved that state; see the [Phase 003 GPU report](phase-003-spark-gpu-training.md) for actual CUDA batch, optimizer, adapter and generation results.
 
 ## Reproduction and next run
 
