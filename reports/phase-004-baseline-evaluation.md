@@ -19,7 +19,7 @@ On the 542 paired tasks, Spark solved 360 and Qwen solved 438 under the Plus sui
 
 EvalPlus base and Plus status pairs are retained because the suites are not strict supersets. Spark HumanEval+: 116 pass/pass, 42 fail/fail, 5 pass/fail, 1 fail/pass. Spark MBPP+: 236, 96, 39 and 7 in those same pair categories. Qwen HumanEval+: 147, 11, 6, 0; Qwen MBPP+: 289, 36, 51, 2. Generation completed for every task. No request timed out or errored. `finish_reason=length` occurred on 6/164 Spark HumanEval, 16/378 Spark MBPP, 5/164 Qwen HumanEval and 2/378 Qwen MBPP completions. AST inspection found one syntax-invalid answer in each model's MBPP output; all other answers parsed. These are observed failure signals, not a full semantic failure taxonomy.
 
-The Spark-only 8-task diagnostic subset scored 6/8 HumanEval+ and 6/8 MBPP+; Qwen scored 8/8 and 7/8. Those same tasks are contained in the full benchmark and the subset is not an independent evaluation. Neither the diagnostic nor full results were used to choose pilot examples.
+The preliminary 8-task diagnostic subset scored 6/8 and 6/8 for Spark HumanEval+/MBPP+, and 8/8 and 7/8 for Qwen. Those same tasks are contained in the full benchmark and the subset is not an independent evaluation. Neither the diagnostic nor full results were used to choose pilot examples.
 
 ## GPU and deployment
 
@@ -27,7 +27,7 @@ Both sessions ran the model only on the RTX 3090. Session telemetry reported Spa
 
 ## Readiness and limitations
 
-- The pinned generation harness and both official scorers completed all 542 task/model pairs with no generation timeouts or errors.
+- The pinned generation harness and both official scorers completed all 1,084 model/task outputs (542 tasks per model) with no generation timeouts or errors.
 - The Qwen full run was completed before Spark, sequentially on the same GPU and harness settings.
 - Tool-call diagnostics verified schema-shaped harmless function calls but did not execute tools. They are not benchmark scores.
 - No LiveCodeBench version was run. No repository-level diagnostic was completed: the selected 139-record pilot is single-file algorithm repair data, not repository tasks, and was not treated as a proxy.
@@ -36,3 +36,7 @@ Both sessions ran the model only on the RTX 3090. Session telemetry reported Spa
 - Benchmark contamination in the foundation models cannot be ruled out; upstream pretraining corpora are not fully known.
 
 Reproduce assets, checksums, Docker limits and exact requests from the [run manifest](../configs/benchmarks/exp-001-deployment.json) and [EvalPlus run guide](../docs/SPARK_EVALPLUS.md). Local generations and graded raw files remain ignored and are not part of the public repository.
+
+## Repository verification
+
+The locked CPU suite collected 73 tests: 53 passed, 20 skipped, 0 failed. The skipped Spark masking integration cases require Transformers, which is intentionally absent from the lightweight CPU environment; two masking tests that do not require it passed. Ruff lint and format checks both passed. The GPU measurements and EvalPlus runs above are separate from these CPU tests.
