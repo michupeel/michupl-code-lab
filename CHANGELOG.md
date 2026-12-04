@@ -9,7 +9,18 @@
 
 Version 0.2.0 was published with an annotated Git tag and GitHub Release. The runner was isolated and reused Desktop training components; native Unsloth Studio training was not verified.
 
-## Unreleased — Phase 004 research
+## Unreleased - Phase 005 research (PR pending)
+
+- Complete EXP-002: three-epoch Spark QLoRA on RTX 3090 with 45 optimizer steps, per-epoch checkpoints and actual-batch supervision verification.
+- Select E2 using the frozen 11-example dev split only; retain all checkpoints and report the E1 failure.
+- Evaluate E2 on the independent 12-record within-repository holdout and full HumanEval+/MBPP+ suites in an offline Docker sandbox.
+- Report no significant public benchmark gain: +3 HumanEval+ passes and -2 MBPP+ passes versus matched Spark Q4 baseline, with paired confidence intervals crossing zero.
+- Document the accepted function/module-level single-repository split limitation; make no unseen-repository or Qwen-superiority claim.
+- Keep adapter, merged weights, GGUF, dataset rows and raw generations local; publish no model or dataset.
+
+No v0.3.0 tag or GitHub Release was created; the research change is pending PR review.
+
+## Phase 004 research
 
 - Complete paired, full HumanEval+ and MBPP+ deployment-first baselines for Spark and Qwen on one RTX 3090 using the pinned EvalPlus and llama.cpp revisions.
 - Record the quality gap, generation speed, GPU telemetry, full Docker sandbox limits, dataset pilot validation and backward-only memory profile.
