@@ -64,7 +64,7 @@ RUN pip install --no-cache-dir /opt/evalplus.tar.gz
 DOCKERFILE
 ```
 
-Run the following from `artifacts/evalplus` for each `alias` and `dataset` pair. Verify both data archives against the manifest before mounting. The verifier receives three read-only files and writes to container tmpfs. The host captures the grading JSON via stdout. EvalPlus uses both datasets in the sanitizer, even when scoring one suite at a time.
+Run the following from `artifacts/evalplus` for each `alias` and `dataset` pair. Verify both data archives against the manifest before mounting. The verifier receives three read-only files and writes to container tmpfs. The host captures the grading JSON via stdout. EvalPlus uses both datasets in the sanitizer, even when scoring one suite at a time. MBPP+ needs a larger writable tmpfs for its expected-output cache; a 256 MiB mount failed with `ENOSPC` before scoring. Use the 2 GiB mount below with the same 4 GiB container memory limit.
 
 ```bash
 alias_name=spark
@@ -76,7 +76,7 @@ printf '%s\n' \
   | sha256sum -c - || exit 1
 docker run --rm --platform linux/amd64 --network none --read-only \
   --user 65532:65532 --cap-drop ALL --security-opt no-new-privileges \
-  --pids-limit 64 --memory 4g --cpus 2 --tmpfs /tmp:rw,nosuid,nodev,noexec,size=256m \
+  --pids-limit 64 --memory 4g --cpus 2 --tmpfs /tmp:rw,nosuid,nodev,noexec,size=2g \
   --env HOME=/tmp --env XDG_CACHE_HOME=/tmp/cache --env PYTHONDONTWRITEBYTECODE=1 \
   --mount "type=bind,source=$PWD/HumanEvalPlus.jsonl.gz,target=/input/human.gz,readonly" \
   --mount "type=bind,source=$PWD/MbppPlus.jsonl.gz,target=/input/mbpp.gz,readonly" \

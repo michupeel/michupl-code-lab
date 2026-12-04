@@ -1,0 +1,82 @@
+{
+  "experiment": "EXP-002",
+  "track": "deployment-first",
+  "selected_checkpoint": "EXP-002-E2",
+  "checkpoint_selection": "Frozen on dev before holdout or public benchmark evaluation; 2/11, tied with E3, earliest checkpoint wins",
+  "harness": {
+    "repo": "https://github.com/evalplus/evalplus",
+    "version": "v0.3.1",
+    "revision": "e5d0ed0bab96280b60b637ec7f15b5e4841b0cb2",
+    "source_tarball_sha256": "9586c229e27fded15a67eb9c306a4b7b26aec920d16abadd9e6f4bb34ea83551"
+  },
+  "datasets": {
+    "humaneval": {
+      "version": "v0.1.10",
+      "revision": "68cd26d53a0dec69f85eafe1f82a2a74155a2bd6",
+      "url": "https://github.com/evalplus/humanevalplus_release/releases/download/v0.1.10/HumanEvalPlus.jsonl.gz",
+      "gzip_sha256": "272720b90ac375502c8ed23cd791c2a93dfb22a911641a494da74a426c09f101",
+      "jsonl_sha256": "42526ec0e7d5f3ee0b06d6ced98f8c8bae3d76519151bfb3d36f79010645bd7f",
+      "tasks": 164
+    },
+    "mbpp": {
+      "version": "v0.2.0",
+      "revision": "64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "gzip_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "jsonl_sha256": "b54e762755248ca411b523c917fa9f93c07b5ff2966bf60b3917b853926a3dad",
+      "tasks": 378
+    }
+  },
+  "inference_engine": {
+    "name": "llama.cpp",
+    "build": 12777,
+    "revision": "caea914e9d05153aa32b96a846dca543e7cb16be",
+    "cuda_runtime": "13.5",
+    "device": "NVIDIA GeForce RTX 3090",
+    "context_tokens": 4096,
+    "parallel": 1,
+    "timeout_seconds": 120,
+    "request": {
+      "temperature": 0,
+      "top_p": 0.95,
+      "seed": 42,
+      "n": 1,
+      "stream": false,
+      "max_tokens": 1024,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "cache_prompt": false
+    }
+  },
+  "models": {
+    "base_spark": {
+      "model_id": "XHToken/Spark-X2.6-4B",
+      "revision": "dd52a1a7b18996b0cece79bdbd41a4404e12d00f",
+      "file": "artifacts/evalplus/models/spark/Spark-X2.6-4B-Q4_K_M.gguf",
+      "sha256": "91cb2811aebb47ac916aa619d27d4cdd7f4143106b7917accb8ead4cd7f5cbd9",
+      "quantization": "Q4_K_M"
+    },
+    "trained_spark": {
+      "model_id": "XHToken/Spark-X2.6-4B + EXP-002-E2",
+      "base_revision": "dd52a1a7b18996b0cece79bdbd41a4404e12d00f",
+      "file": "artifacts/local/exp-002/Spark-X2.6-4B-EXP-002-E2-Q4_K_M-matched.gguf",
+      "sha256": "6eb45d655280b751a9eadbb6afd347a036c15f161cefe59c0879e185fbb141a8",
+      "quantization": "Q4_K_M; exact per-tensor quantization type layout matched to base GGUF",
+      "tensor_count": 291
+    }
+  },
+  "grader": {
+    "python_image_digest": "sha256:26b118098bef281fe8dfe999bf05f1d5b45374b4e6c00161ec0f30592aef4740",
+    "network": "none",
+    "user": "65532:65532",
+    "capabilities": "all dropped",
+    "no_new_privileges": true,
+    "cpu": 2,
+    "memory": "4g",
+    "pids_limit": 64,
+    "min_time_limit_seconds": 1,
+    "ground_truth_time_limit_factor": 4,
+    "tmpfs": "2g"
+  }
+}

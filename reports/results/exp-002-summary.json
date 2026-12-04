@@ -1,0 +1,278 @@
+{
+  "experiment": "EXP-002",
+  "status": "completed_technical_training; no significant benchmark improvement established",
+  "project_version": "0.2.0; Phase 005 pending review",
+  "selected_checkpoint": "EXP-002-E2",
+  "selection_frozen_before_holdout_and_public_benchmark": true,
+  "base_model": {
+    "id": "XHToken/Spark-X2.6-4B",
+    "revision": "dd52a1a7b18996b0cece79bdbd41a4404e12d00f",
+    "parameters": 4112079360
+  },
+  "dataset": {
+    "id": "rmems/execution-verified-repair-trajectories",
+    "revision": "6fbad1985168ec17a0e3ed40c9a2f3a0088bfaa3",
+    "dataset_license": "Apache-2.0",
+    "upstream_repository": "TheAlgorithms/Python",
+    "upstream_revision": "2067ce6dfb3b0426a88c7a40531e355a5c703cff",
+    "upstream_license": "MIT",
+    "prepared_pilot_sha256": "0f721bb0ceace38ccad7569b4a05a0c9378a6d232a38226cdc4156bca8f2b310",
+    "splits": {
+      "train": 116,
+      "dev": 11,
+      "holdout": 12
+    },
+    "source_isolation": "function- and module-level within one repository; no repository-level generalization; exception accepted for EXP-002",
+    "train_input_tokens_per_epoch": 80990,
+    "supervised_tokens_per_epoch": 35726,
+    "supervised_token_presentations_total": 107178
+  },
+  "training": {
+    "method": "QLoRA NF4 double quantization",
+    "compute_dtype": "bfloat16",
+    "gpu": "NVIDIA RTX 3090",
+    "max_seq_length": 2048,
+    "lora_rank": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "learning_rate": 1e-05,
+    "batch_size": 1,
+    "gradient_accumulation_steps": 8,
+    "epochs": 3,
+    "optimizer": "adamw_8bit",
+    "scheduler": "cosine",
+    "warmup_ratio": 0.03,
+    "seed": 42,
+    "packing": false,
+    "max_grad_norm": 0.3,
+    "optimizer_steps": 45,
+    "trainable_parameters": 32449536,
+    "changed_trainable_tensors": 432,
+    "train_loss": 0.04396057447625531,
+    "training_seconds": 244.21,
+    "trainer_wall_seconds_including_dev_callbacks": 1268.13,
+    "peak_allocated_gib": 6.815948009490967,
+    "peak_reserved_gib": 10.25,
+    "sampled_gpu_peak_memory_mib": 12871.0,
+    "sampled_gpu_peak_temperature_c": 71.97,
+    "sampled_gpu_peak_power_w": 347.43,
+    "sampled_gpu_peak_utilization_percent": 100.0
+  },
+  "checkpoints": [
+    {
+      "id": "EXP-002-E1",
+      "optimizer_step": 15,
+      "mean_epoch_training_loss": 0.08058,
+      "validation_loss": 0.05930440432058781,
+      "dev_syntax_valid": 0,
+      "dev_pass": 0,
+      "dev_length_hits": 1,
+      "adapter_sha256": "b6b1e8a725ed4124fc1c373200a368955cb15e7f59f825419d9ad174ac23f4b6"
+    },
+    {
+      "id": "EXP-002-E2",
+      "optimizer_step": 30,
+      "mean_epoch_training_loss": 0.033647,
+      "validation_loss": 0.024391632416998626,
+      "dev_syntax_valid": 11,
+      "dev_pass": 2,
+      "dev_length_hits": 0,
+      "adapter_sha256": "6858d68ba28f8bdf4f381e95c45b3abb0ec66e37a0f07720fdfcfc3029fd9006"
+    },
+    {
+      "id": "EXP-002-E3",
+      "optimizer_step": 45,
+      "mean_epoch_training_loss": 0.017653,
+      "validation_loss": 0.0234665510235369,
+      "dev_syntax_valid": 11,
+      "dev_pass": 2,
+      "dev_length_hits": 0,
+      "adapter_sha256": "342db4339d18b7f343f407889389fb107bdd10258c6e731650669135d8b5735f"
+    }
+  ],
+  "adapter": {
+    "sha256": "6858d68ba28f8bdf4f381e95c45b3abb0ec66e37a0f07720fdfcfc3029fd9006",
+    "tensor_count": 432,
+    "all_finite": true,
+    "reloaded_on_cuda": true,
+    "base_tool_call_schema_valid": true,
+    "adapted_tool_call_schema_valid": true
+  },
+  "deployment_artifact": {
+    "format": "GGUF Q4_K_M",
+    "sha256": "6eb45d655280b751a9eadbb6afd347a036c15f161cefe59c0879e185fbb141a8",
+    "bytes": 3543442144,
+    "tensor_count": 291,
+    "tensor_names_shapes_and_quantization_types_match_base": true,
+    "published": false
+  },
+  "evaluation": {
+    "harness": "EvalPlus v0.3.1",
+    "revision": "e5d0ed0bab96280b60b637ec7f15b5e4841b0cb2",
+    "humanEvalPlus": "v0.1.10",
+    "mbppPlus": "v0.2.0",
+    "inference": "llama.cpp b12777; one greedy sample; temperature 0; top_p 0.95; seed 42; 1024 max completion tokens; 120s timeout; context 4096; native Spark template; thinking disabled",
+    "sandbox": "pinned Docker image; network none; uid 65532; read-only root and inputs; cap-drop ALL; no-new-privileges; 64 pids; 2 CPU; 4 GiB memory; 2 GiB tmpfs for MBPP+",
+    "results": {
+      "humaneval": {
+        "candidate_tasks": 164,
+        "candidate_plus_pass": 120,
+        "candidate_plus_percent": 73.17,
+        "baseline_plus_pass": 117,
+        "baseline_plus_percent": 71.34,
+        "qwen_plus_pass": 147,
+        "qwen_plus_percent": 89.63,
+        "paired_vs_spark_baseline": {
+          "tasks": 164,
+          "base_plus_pass": 117,
+          "trained_plus_pass": 120,
+          "absolute_pp": 1.8293,
+          "relative_percent": 2.5641,
+          "newly_solved_fail_to_pass": 12,
+          "regressed_pass_to_fail": 9,
+          "net_tasks": 3,
+          "pass_pass": 108,
+          "pass_fail": 9,
+          "fail_pass": 12,
+          "fail_fail": 35,
+          "paired_bootstrap_95ci_pp": [
+            -3.6585,
+            7.3171
+          ],
+          "exact_mcnemar_p": 0.6636238098144531
+        },
+        "generation_seconds": 533.44,
+        "baseline_generation_seconds": 369.8,
+        "qwen_generation_seconds": 1193.35,
+        "completion_tokens": 85270,
+        "baseline_completion_tokens": 58638,
+        "qwen_completion_tokens": 43460,
+        "prompt_tokens": 32431,
+        "completion_tokens_per_second": 159.85,
+        "mean_completion_tokens_per_task": 519.94,
+        "timeouts": 0,
+        "errors": 0,
+        "length_finish": 8,
+        "baseline_length_finish": 6,
+        "paired_vs_qwen_baseline": {
+          "n": 164,
+          "before_pass": 147,
+          "after_pass": 120,
+          "absolute_difference_pp": -16.4634,
+          "newly_solved": 4,
+          "regressed": 31,
+          "net_tasks": -27,
+          "pass_to_pass": 116,
+          "pass_to_fail": 31,
+          "fail_to_pass": 4,
+          "fail_to_fail": 13,
+          "paired_bootstrap_95ci_pp": [
+            -23.1707,
+            -10.3659
+          ],
+          "exact_mcnemar_two_sided_p": 3.4654513001441956e-06
+        }
+      },
+      "mbpp": {
+        "candidate_tasks": 378,
+        "candidate_plus_pass": 241,
+        "candidate_plus_percent": 63.76,
+        "baseline_plus_pass": 243,
+        "baseline_plus_percent": 64.29,
+        "qwen_plus_pass": 291,
+        "qwen_plus_percent": 76.98,
+        "paired_vs_spark_baseline": {
+          "tasks": 378,
+          "base_plus_pass": 243,
+          "trained_plus_pass": 241,
+          "absolute_pp": -0.5291,
+          "relative_percent": -0.823,
+          "newly_solved_fail_to_pass": 25,
+          "regressed_pass_to_fail": 27,
+          "net_tasks": -2,
+          "pass_pass": 216,
+          "pass_fail": 27,
+          "fail_pass": 25,
+          "fail_fail": 110,
+          "paired_bootstrap_95ci_pp": [
+            -4.2328,
+            3.1746
+          ],
+          "exact_mcnemar_p": 0.8898839652765371
+        },
+        "generation_seconds": 1021.97,
+        "baseline_generation_seconds": 779.38,
+        "qwen_generation_seconds": 1671.53,
+        "completion_tokens": 164995,
+        "baseline_completion_tokens": 124675,
+        "qwen_completion_tokens": 62322,
+        "prompt_tokens": 40877,
+        "completion_tokens_per_second": 161.45,
+        "mean_completion_tokens_per_task": 436.49,
+        "timeouts": 0,
+        "errors": 0,
+        "length_finish": 30,
+        "baseline_length_finish": 16,
+        "paired_vs_qwen_baseline": {
+          "n": 378,
+          "before_pass": 291,
+          "after_pass": 241,
+          "absolute_difference_pp": -13.2275,
+          "newly_solved": 11,
+          "regressed": 61,
+          "net_tasks": -50,
+          "pass_to_pass": 230,
+          "pass_to_fail": 61,
+          "fail_to_pass": 11,
+          "fail_to_fail": 76,
+          "paired_bootstrap_95ci_pp": [
+            -17.4603,
+            -8.9947
+          ],
+          "exact_mcnemar_two_sided_p": 1.5488945360571046e-09
+        }
+      }
+    },
+    "holdout": {
+      "scope": "12 function/module-isolated records within TheAlgorithms/Python",
+      "results": [
+        {
+          "model": "selected_E2",
+          "attempted": 12,
+          "visible_doctest_passes": 0,
+          "syntax_errors": 12,
+          "timeouts": 0,
+          "generation_length_finishes": 6,
+          "completion_tokens": 9055,
+          "generation_seconds": 57.33,
+          "hidden_tests_claimed": false
+        },
+        {
+          "model": "base_Spark",
+          "attempted": 12,
+          "visible_doctest_passes": 0,
+          "syntax_errors": 12,
+          "timeouts": 0,
+          "generation_length_finishes": 1,
+          "completion_tokens": 5290,
+          "generation_seconds": 33.82,
+          "hidden_tests_claimed": false
+        }
+      ]
+    }
+  },
+  "tests": {
+    "command": "PYTHONPATH=src artifacts/local/spark-training-venv/Scripts/python.exe -m pytest -q",
+    "passed": 73,
+    "skipped": 0,
+    "failed": 0,
+    "ruff": "0.16.5 ruff check . and ruff format --check . passed"
+  },
+  "limitations": [
+    "All pilot splits are from one repository; this is within-repository rather than unseen-repository generalization.",
+    "11 dev records make checkpoint comparisons low power.",
+    "The combined public benchmark change is +1/542 tasks and is not statistically significant.",
+    "No model weights, adapter or dataset were published.",
+    "Native Unsloth Studio training was not used."
+  ]
+}
